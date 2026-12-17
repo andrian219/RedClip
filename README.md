@@ -12,7 +12,6 @@ Aplikasi pemutar video Android. Tampilan bergaya YouTube, video dari YouTube, da
 [![Unduhan](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Unduhan)](https://github.com/andrian219/RedClip/releases)
 
 [![Unduh APK Terbaru](https://img.shields.io/badge/Unduh%20APK-Terbaru-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)
-[![Dukung di Trakteer](https://img.shields.io/badge/Dukung%20di-Trakteer-BF1E2E?style=for-the-badge)](https://trakteer.id/riel283)
 
 </div>
 
@@ -54,3 +53,7 @@ Terima kasih kepada pengembang [NewTube](https://github.com/aleixrodriala/newtub
 ## Lisensi
 
 RedClip dirilis di bawah [Lisensi GPL-3.0](LICENSE). RedClip tidak berafiliasi dengan YouTube.
+
+## Dukung
+
+<p align="center"><a href="https://trakteer.id/riel283"><img src="https://img.shields.io/badge/Dukung_di-Trakteer-BF1E2E?style=for-the-badge" alt="Dukung di Trakteer" height="40"></a></p>
