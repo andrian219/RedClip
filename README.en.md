@@ -8,7 +8,7 @@ An Android video player application. A YouTube-style interface, videos from YouT
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform Android](https://img.shields.io/badge/Platform-Android-green.svg)](#requirements)
-[![Version](https://img.shields.io/github/v/release/andrian219/RedClip?label=Version)](https://github.com/andrian219/RedClip/releases/latest)
+[![Version](https://img.shields.io/github/v/release/andrian219/RedClip?include_prereleases&label=Version)](https://github.com/andrian219/RedClip/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Downloads)](https://github.com/andrian219/RedClip/releases)
 
 [![Download Latest APK](https://img.shields.io/badge/Download-Latest%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)
@@ -25,6 +25,7 @@ RedClip is a video player application for Android phones. Users can sign in with
 - Google account sign-in through a device code, without microG
 - No ads, with SponsorBlock and DeArrow
 - YouTube-style interface with dark and light modes
+- Home category chips: All, Music, Gaming, News, and Live
 - Indonesian by default, English as an option
 - Background playback and picture-in-picture (PiP)
 - Offline downloads

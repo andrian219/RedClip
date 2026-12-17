@@ -173,6 +173,14 @@ public class MobileBrowseActivity extends MobileActivity
     private MaterialButton mErrorAction;
     private ImageButton mSearchButton;
     private ImageButton mCastButton;
+    // REDCLIP: top-bar account avatar + home category chips (Semua/Musik/Game/Berita/Live).
+    private ImageView mTopAvatar;
+    private View mChipBar;
+    private LinearLayout mChipRow;
+    private static final int[] CHIP_SECTION_IDS = {
+            MediaGroup.TYPE_HOME, MediaGroup.TYPE_MUSIC, MediaGroup.TYPE_GAMING,
+            MediaGroup.TYPE_NEWS, MediaGroup.TYPE_LIVE,
+    };
     /** Process-wide cast session singleton; Browse only reads state + opens the picker. */
     private CastSessionManager mCastSessionManager;
 
@@ -311,6 +319,10 @@ public class MobileBrowseActivity extends MobileActivity
         mErrorMessage = findViewById(R.id.mobile_error_message);
         mErrorAction = findViewById(R.id.mobile_error_action);
         mSearchButton = findViewById(R.id.mobile_search_button);
+        mTopAvatar = findViewById(R.id.mobile_top_avatar);
+        mTopAvatar.setOnClickListener(v -> mBottomNav.setSelectedItemId(YOU_ITEM_ID));
+        mChipBar = findViewById(R.id.mobile_chip_bar);
+        mChipRow = findViewById(R.id.mobile_chip_row);
         mCastButton = findViewById(R.id.mobile_cast_button);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
@@ -1009,12 +1021,14 @@ public class MobileBrowseActivity extends MobileActivity
         mContentSwipe.setRefreshing(false);
         mYouPanel.setVisibility(View.VISIBLE);
         onYouPanelToggled();
+        updateChipBar();
     }
 
     private void hideYouPanel() {
         mYouShowing = false;
         mYouPanel.setVisibility(View.GONE);
         onYouPanelToggled();
+        updateChipBar();
     }
 
     /**
@@ -1281,10 +1295,78 @@ public class MobileBrowseActivity extends MobileActivity
         mCurrentSectionId = sectionId;
         paintCachedSnapshot(sectionId, switched);
         syncNavHighlight(sectionId);
+        updateChipBar();
 
         if (mPresenter != null) {
             mPresenter.onSectionFocused(sectionId);
         }
+    }
+
+    /**
+     * REDCLIP: home category chips. Each chip opens the real BrowsePresenter section of that
+     * name (Home = Semua, Music, Gaming, News, Live) through the same onSectionChosen path as
+     * the bottom nav, so the feed genuinely changes; a chip whose section the presenter did
+     * not deliver (or the user disabled) is simply not shown - no dead chips.
+     */
+    private void rebuildChips() {
+        if (mChipRow == null) {
+            return;
+        }
+        mChipRow.removeAllViews();
+        float density = getResources().getDisplayMetrics().density;
+        for (int sectionId : CHIP_SECTION_IDS) {
+            BrowseSection section = null;
+            for (BrowseSection candidate : mSections) {
+                if (candidate.getId() == sectionId && candidate.isEnabled()) {
+                    section = candidate;
+                    break;
+                }
+            }
+            if (section == null) {
+                continue;
+            }
+            TextView chip = new TextView(this);
+            chip.setText(sectionId == MediaGroup.TYPE_HOME
+                    ? getString(R.string.mobile_chip_all) : section.getTitle());
+            chip.setTextSize(14);
+            chip.setTypeface(android.graphics.Typeface.create("sans-serif-medium",
+                    android.graphics.Typeface.NORMAL));
+            chip.setPadding((int) (12 * density), (int) (6 * density),
+                    (int) (12 * density), (int) (6 * density));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setTag(sectionId);
+            chip.setOnClickListener(v -> {
+                mSectionFromYou = false;
+                hideYouPanel();
+                onSectionChosen(sectionId);
+            });
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.setMarginEnd((int) (8 * density));
+            mChipRow.addView(chip, params);
+        }
+        updateChipBar();
+    }
+
+    /** Chips show on Home and on the chip sections themselves, like YouTube's home row. */
+    private void updateChipBar() {
+        if (mChipBar == null || mChipRow == null) {
+            return;
+        }
+        boolean chipSection = false;
+        for (int i = 0; i < mChipRow.getChildCount(); i++) {
+            View chip = mChipRow.getChildAt(i);
+            int sectionId = (Integer) chip.getTag();
+            boolean selected = sectionId == mCurrentSectionId;
+            chipSection |= selected;
+            chip.setBackgroundResource(selected
+                    ? R.drawable.bg_mobile_chip_selected : R.drawable.bg_mobile_chip);
+            ((TextView) chip).setTextColor(getColorInt(selected
+                    ? R.color.mobile_color_on_inverse_surface : R.color.mobile_color_on_surface));
+        }
+        mChipBar.setVisibility(!mYouShowing && chipSection && mChipRow.getChildCount() > 1
+                ? View.VISIBLE : View.GONE);
     }
 
     /**
@@ -1587,6 +1669,7 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         rebuildBottomNav();
+        rebuildChips();
         if (mYouShowing) {
             rebuildYouRows();
         }
@@ -1927,13 +2010,26 @@ public class MobileBrowseActivity extends MobileActivity
                         .circleCrop()
                         .placeholder(R.drawable.ic_mobile_account)
                         .into(mYouAvatar);
+                if (mTopAvatar != null) {
+                    com.bumptech.glide.Glide.with(this)
+                            .load(avatarUrl)
+                            .circleCrop()
+                            .placeholder(R.drawable.ic_mobile_account)
+                            .into(mTopAvatar);
+                }
             } else {
                 mYouAvatar.setImageResource(R.drawable.ic_mobile_account);
+                if (mTopAvatar != null) {
+                    mTopAvatar.setImageResource(R.drawable.ic_mobile_account);
+                }
             }
         } else {
             mYouAccountText.setText(R.string.dialog_add_account);
             mYouAccountSub.setVisibility(View.GONE);
             mYouAvatar.setImageResource(R.drawable.ic_mobile_account);
+            if (mTopAvatar != null) {
+                mTopAvatar.setImageResource(R.drawable.ic_mobile_account);
+            }
         }
     }
 
@@ -2160,6 +2256,7 @@ public class MobileBrowseActivity extends MobileActivity
             // doesn't include (it lives in the You panel). Still drive the presenter so the
             // grid loads; syncNavHighlight no-ops when the section has no tab.
             syncNavHighlight(section.getId());
+            updateChipBar();
 
             if (mPresenter != null) {
                 mPresenter.onSectionFocused(section.getId());

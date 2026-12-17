@@ -128,6 +128,8 @@
     <!-- Live chat panel (bottom sheet) -->
     <string name="mobile_live_chat_entry">Live chat</string>
     <string name="mobile_live_chat_title">Live chat</string>
+    <string name="mobile_chip_all">All</string>
+    <string name="mobile_top_profile">Account</string>
     <string name="mobile_live_chat_empty">Waiting for messages&#8230;</string>
 
     <string name="mobile_sheet_close">Close</string>

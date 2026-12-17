@@ -77,13 +77,52 @@
         android:id="@+id/mobile_search_button"
         android:layout_width="48dp"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:layout_marginEnd="4dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/mobile_search_button"
         android:padding="12dp"
         android:src="@drawable/ic_mobile_search"
+        app:layout_constraintEnd_toStartOf="@id/mobile_top_avatar"
+        app:layout_constraintTop_toTopOf="@id/mobile_title_bar" />
+
+    <!-- REDCLIP: account avatar in the top bar, like the approved mockup; tap opens the You tab. -->
+    <ImageView
+        android:id="@+id/mobile_top_avatar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/mobile_top_profile"
+        android:focusable="true"
+        android:src="@drawable/ic_mobile_account"
+        app:layout_constraintBottom_toBottomOf="@id/mobile_title_bar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/mobile_title_bar" />
+
+    <!-- REDCLIP: home category chips (Semua/Musik/Game/Berita/Live), each opening the real
+         BrowsePresenter section of that name; built in MobileBrowseActivity.rebuildChips().
+         Hidden outside Home and the chip sections themselves. -->
+    <HorizontalScrollView
+        android:id="@+id/mobile_chip_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar">
+
+        <LinearLayout
+            android:id="@+id/mobile_chip_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="8dp" />
+
+    </HorizontalScrollView>
 
     <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
          gesture when a section shows the error placeholder (the error overlay doesn't
@@ -95,7 +134,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar">
+        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/mobile_content_grid"
@@ -117,7 +156,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar" />
+        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar" />
 
     <!--
          The empty/error placeholder is anchored to the title bar / bottom nav / parent
@@ -139,7 +178,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar">
+        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar">
 
         <ImageView
             android:id="@+id/mobile_error_icon"
@@ -179,7 +218,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar"
+        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar"
         tools:visibility="visible">
 
         <LinearLayout

@@ -8,7 +8,7 @@ Aplikasi pemutar video Android. Tampilan bergaya YouTube, video dari YouTube, da
 
 [![Lisensi MIT](https://img.shields.io/badge/Lisensi-MIT-blue.svg)](LICENSE)
 [![Platform Android](https://img.shields.io/badge/Platform-Android-green.svg)](#persyaratan)
-[![Versi](https://img.shields.io/github/v/release/andrian219/RedClip?label=Versi)](https://github.com/andrian219/RedClip/releases/latest)
+[![Versi](https://img.shields.io/github/v/release/andrian219/RedClip?include_prereleases&label=Versi)](https://github.com/andrian219/RedClip/releases/latest)
 [![Unduhan](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Unduhan)](https://github.com/andrian219/RedClip/releases)
 
 [![Unduh APK Terbaru](https://img.shields.io/badge/Unduh%20APK-Terbaru-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)
@@ -25,6 +25,7 @@ RedClip adalah aplikasi pemutar video untuk telepon Android. Pengguna dapat masu
 - Masuk akun Google melalui kode perangkat, tanpa microG
 - Tanpa iklan, dengan SponsorBlock dan DeArrow
 - Tampilan bergaya YouTube dengan mode gelap dan terang
+- Chip kategori di beranda: Semua, Musik, Permainan, Berita, dan Langsung
 - Bahasa Indonesia sebagai bawaan, bahasa Inggris sebagai pilihan
 - Putar di latar belakang dan gambar dalam gambar (PiP)
 - Unduhan luring untuk ditonton tanpa koneksi
