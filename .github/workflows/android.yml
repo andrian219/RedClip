@@ -74,7 +74,7 @@ jobs:
           code=$(grep -oP 'versionCode \K[0-9]+' smarttubetv/build.gradle | tail -1)
           apk="dist/redclip-$version.apk"
           size=$(stat -c%s "$apk")
-          tag="redclip-v$version-prerelease"
+          tag="redclip-v$version"
           python3 - "$version" "$code" "$size" "$tag" <<'PY'
           import json, sys
           version, code, size, tag = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
@@ -93,11 +93,12 @@ jobs:
           }
           open("dist/redclip.json", "w").write(json.dumps(manifest, indent=2))
           PY
-          notes="RedClip $version (prerelease untuk pengujian)."
+          display=$(echo "$version" | sed "s/-beta\./ Beta /")
+          notes="RedClip $display (prerelease untuk pengujian)."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$apk" dist/redclip.json --clobber
           else
             gh release create "$tag" "$apk" dist/redclip.json \
-              --title "RedClip v$version (prerelease)" \
+              --title "RedClip $display (prerelease)" \
               --notes "$notes" --prerelease
           fi
