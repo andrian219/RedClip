@@ -1413,11 +1413,36 @@ public class MobileBrowseActivity extends MobileActivity
         mChannelRow.removeAllViews();
         float density = getResources().getDisplayMetrics().density;
         int avatarSize = (int) (56 * density);
+        // REDCLIP: the engine feed lists each channel twice (new-content section plus the
+        // full list) and carries a non-channel "A-Z" entry with no avatar. Dedupe by
+        // channel id (title fallback), keep first occurrence so new content stays first,
+        // merge the new-content dot, and drop entries that are not channels.
+        java.util.LinkedHashMap<String, Video> unique = new java.util.LinkedHashMap<>();
         for (com.liskovsoft.mediaserviceinterfaces.data.MediaItem item : group.getMediaItems()) {
             Video channel = Video.from(item);
             if (channel == null || channel.title == null) {
                 continue;
             }
+            boolean hasImage = channel.cardImageUrl != null || channel.bgImageUrl != null;
+            if (!hasImage && (channel.channelId == null || channel.channelId.isEmpty())) {
+                continue;
+            }
+            String key = channel.channelId != null && !channel.channelId.isEmpty()
+                    ? channel.channelId : channel.title.toLowerCase(java.util.Locale.ROOT);
+            Video existing = unique.get(key);
+            if (existing == null) {
+                unique.put(key, channel);
+            } else {
+                existing.hasNewContent |= channel.hasNewContent;
+                if (existing.cardImageUrl == null) {
+                    existing.cardImageUrl = channel.cardImageUrl;
+                }
+                if (existing.bgImageUrl == null) {
+                    existing.bgImageUrl = channel.bgImageUrl;
+                }
+            }
+        }
+        for (Video channel : unique.values()) {
             LinearLayout cell = new LinearLayout(this);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
