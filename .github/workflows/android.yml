@@ -65,7 +65,7 @@ jobs:
         if: always()
         run: rm -f keystore.properties "$RUNNER_TEMP/release.jks"
 
-      - name: Publish prerelease
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -94,14 +94,26 @@ jobs:
           open("dist/redclip.json", "w").write(json.dumps(manifest, indent=2))
           PY
           display=$(echo "$version" | sed "s/-beta\./ Beta /")
-          notes="RedClip $display (prerelease untuk pengujian)."
+          # Beta versions publish as prereleases; a clean version is the official
+          # release and becomes Latest (the in-app updater only offers official).
+          if echo "$version" | grep -q -- '-beta\.'; then
+            notes="RedClip $display (prerelease untuk pengujian)."
+            title="RedClip $display (prerelease)"
+            flags="--prerelease"
+            edit_flags="--draft=false --prerelease"
+          else
+            notes="RedClip $display."
+            title="RedClip $display"
+            flags="--latest"
+            edit_flags="--draft=false --prerelease=false --latest"
+          fi
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$apk" dist/redclip.json --clobber
           else
             gh release create "$tag" "$apk" dist/redclip.json \
-              --title "RedClip $display (prerelease)" \
-              --notes "$notes" --prerelease
+              --title "$title" \
+              --notes "$notes" $flags
           fi
-          # A failed asset upload can leave the release as an unpublished draft; a beta
-          # must end up published as a prerelease, never as a draft.
-          gh release edit "$tag" --draft=false --prerelease
+          # A failed asset upload can leave the release as an unpublished draft; it
+          # must end up published with the right prerelease/latest state.
+          gh release edit "$tag" $edit_flags

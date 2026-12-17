@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- REDCLIP: Android 12+ splash icon with generous insets so the logo sits small and calm,
+     like Echo's splash, instead of filling the system splash circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/redclip_splash_logo"
+    android:inset="28%" />

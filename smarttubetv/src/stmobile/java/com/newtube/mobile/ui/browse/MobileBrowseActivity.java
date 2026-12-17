@@ -177,6 +177,10 @@ public class MobileBrowseActivity extends MobileActivity
     private ImageView mTopAvatar;
     private View mChipBar;
     private LinearLayout mChipRow;
+    // REDCLIP: subscribed-channel row on the Subscriptions tab (official-app style).
+    private View mChannelBar;
+    private LinearLayout mChannelRow;
+    private boolean mChannelRowLoading;
     private static final int[] CHIP_SECTION_IDS = {
             MediaGroup.TYPE_HOME, MediaGroup.TYPE_MUSIC, MediaGroup.TYPE_GAMING,
             MediaGroup.TYPE_NEWS, MediaGroup.TYPE_LIVE,
@@ -323,6 +327,8 @@ public class MobileBrowseActivity extends MobileActivity
         mTopAvatar.setOnClickListener(v -> mBottomNav.setSelectedItemId(YOU_ITEM_ID));
         mChipBar = findViewById(R.id.mobile_chip_bar);
         mChipRow = findViewById(R.id.mobile_chip_row);
+        mChannelBar = findViewById(R.id.mobile_channel_bar);
+        mChannelRow = findViewById(R.id.mobile_channel_row);
         mCastButton = findViewById(R.id.mobile_cast_button);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
@@ -1367,6 +1373,105 @@ public class MobileBrowseActivity extends MobileActivity
         }
         mChipBar.setVisibility(!mYouShowing && chipSection && mChipRow.getChildCount() > 1
                 ? View.VISIBLE : View.GONE);
+        updateChannelBar();
+    }
+
+    /**
+     * REDCLIP: the subscribed-channel row shows only on the Subscriptions tab. Channels come
+     * from the engine's own subscribed-channels feed (new content first, like the official
+     * app); tapping one opens its channel page through the same route as a channel card.
+     * Signed out or no subscriptions: the row simply stays hidden - no placeholder row.
+     */
+    private void updateChannelBar() {
+        if (mChannelBar == null || mChannelRow == null) {
+            return;
+        }
+        boolean show = !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS;
+        mChannelBar.setVisibility(show && mChannelRow.getChildCount() > 0
+                ? View.VISIBLE : View.GONE);
+        if (show && !mChannelRowLoading) {
+            mChannelRowLoading = true;
+            MediaServiceManager.instance().loadSubscribedChannels(group -> runOnUiThread(() -> {
+                mChannelRowLoading = false;
+                if (group != null && group.getMediaItems() != null) {
+                    rebuildChannelRow(group);
+                }
+                updateChannelBarVisibilityOnly();
+            }));
+        }
+    }
+
+    private void updateChannelBarVisibilityOnly() {
+        if (mChannelBar != null && mChannelRow != null) {
+            boolean show = !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS;
+            mChannelBar.setVisibility(show && mChannelRow.getChildCount() > 0
+                    ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void rebuildChannelRow(MediaGroup group) {
+        mChannelRow.removeAllViews();
+        float density = getResources().getDisplayMetrics().density;
+        int avatarSize = (int) (56 * density);
+        for (com.liskovsoft.mediaserviceinterfaces.data.MediaItem item : group.getMediaItems()) {
+            Video channel = Video.from(item);
+            if (channel == null || channel.title == null) {
+                continue;
+            }
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+            cell.setClickable(true);
+            cell.setFocusable(true);
+            cell.setBackgroundResource(android.R.drawable.list_selector_background);
+            cell.setContentDescription(channel.title);
+            cell.setOnClickListener(v -> onVideoClicked(channel));
+
+            FrameLayout avatarWrap = new FrameLayout(this);
+            ImageView avatar = new ImageView(this);
+            String url = channel.cardImageUrl != null ? channel.cardImageUrl : channel.bgImageUrl;
+            com.bumptech.glide.Glide.with(this)
+                    .load(url)
+                    .override(avatarSize)
+                    .circleCrop()
+                    .placeholder(R.drawable.bg_card_avatar_placeholder)
+                    .error(R.drawable.bg_card_avatar_placeholder)
+                    .into(avatar);
+            avatarWrap.addView(avatar, new FrameLayout.LayoutParams(avatarSize, avatarSize));
+            if (channel.hasNewContent) {
+                // Blue dot for channels with new uploads, like the official app.
+                View dot = new View(this);
+                int dotSize = (int) (14 * density);
+                android.graphics.drawable.GradientDrawable dotBg =
+                        new android.graphics.drawable.GradientDrawable();
+                dotBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                dotBg.setColor(0xFF3EA6FF);
+                dotBg.setStroke((int) (2 * density),
+                        com.newtube.mobile.ui.common.ThemeMode.color(this, R.attr.newtubeColorBackground));
+                dot.setBackground(dotBg);
+                FrameLayout.LayoutParams dotParams = new FrameLayout.LayoutParams(dotSize, dotSize);
+                dotParams.gravity = android.view.Gravity.BOTTOM | android.view.Gravity.END;
+                avatarWrap.addView(dot, dotParams);
+            }
+            cell.addView(avatarWrap, new LinearLayout.LayoutParams(avatarSize, avatarSize));
+
+            TextView name = new TextView(this);
+            name.setText(channel.title);
+            name.setTextSize(12);
+            name.setMaxLines(1);
+            name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            name.setGravity(android.view.Gravity.CENTER);
+            name.setTextColor(getColorInt(R.color.mobile_color_on_surface));
+            LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(
+                    (int) (72 * density), ViewGroup.LayoutParams.WRAP_CONTENT);
+            nameParams.topMargin = (int) (4 * density);
+            cell.addView(name, nameParams);
+
+            LinearLayout.LayoutParams cellParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cellParams.setMarginEnd((int) (4 * density));
+            mChannelRow.addView(cell, cellParams);
+        }
     }
 
     /**

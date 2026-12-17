@@ -8,7 +8,7 @@ Aplikasi pemutar video Android. Tampilan bergaya YouTube, video dari YouTube, da
 
 [![Lisensi GPL-3.0](https://img.shields.io/badge/Lisensi-GPL--3.0-blue.svg)](LICENSE)
 [![Platform Android](https://img.shields.io/badge/Platform-Android-green.svg)](#persyaratan)
-[![Versi](https://img.shields.io/github/v/release/andrian219/RedClip?include_prereleases&label=Versi)](https://github.com/andrian219/RedClip/releases/latest)
+[![Versi](https://img.shields.io/github/v/release/andrian219/RedClip?label=Versi)](https://github.com/andrian219/RedClip/releases/latest)
 [![Unduhan](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Unduhan)](https://github.com/andrian219/RedClip/releases)
 
 [![Unduh APK Terbaru](https://img.shields.io/badge/Unduh%20APK-Terbaru-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)

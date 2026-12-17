@@ -124,6 +124,32 @@
 
     </HorizontalScrollView>
 
+    <!-- REDCLIP: subscribed-channel row on the Subscriptions tab, like the official app:
+         round channel avatars + names, horizontally scrollable, tap opens the channel.
+         Built in MobileBrowseActivity.rebuildChannelRow() from the engine's subscribed
+         channels; hidden outside Subscriptions. -->
+    <HorizontalScrollView
+        android:id="@+id/mobile_channel_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar">
+
+        <LinearLayout
+            android:id="@+id/mobile_channel_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp" />
+
+    </HorizontalScrollView>
+
     <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
          gesture when a section shows the error placeholder (the error overlay doesn't
          consume touches, so the pull still reaches this layout). -->
@@ -134,7 +160,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar">
+        app:layout_constraintTop_toBottomOf="@id/mobile_channel_bar">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/mobile_content_grid"
@@ -156,7 +182,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar" />
+        app:layout_constraintTop_toBottomOf="@id/mobile_channel_bar" />
 
     <!--
          The empty/error placeholder is anchored to the title bar / bottom nav / parent
@@ -178,7 +204,7 @@
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_chip_bar">
+        app:layout_constraintTop_toBottomOf="@id/mobile_channel_bar">
 
         <ImageView
             android:id="@+id/mobile_error_icon"

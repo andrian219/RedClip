@@ -66,7 +66,7 @@
     <string name="about_source_code">Source code</string>
     <string name="about_source_code_url" translatable="false">https://github.com/andrian219/RedClip</string>
     <string name="about_license">License</string>
-    <string name="about_license_name" translatable="false">MIT</string>
+    <string name="about_license_name" translatable="false">GPL-3.0</string>
     <string name="about_license_url" translatable="false">https://github.com/andrian219/RedClip/blob/main/LICENSE</string>
     <!-- NEWTUBE(diagnostics): About > "Send diagnostic log" (DiagnosticLog). -->
     <string name="diagnostic_log_send">Send diagnostic log</string>

@@ -4,8 +4,8 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/mobile_color_background" />
     <item
-        android:width="160dp"
-        android:height="160dp"
+        android:width="96dp"
+        android:height="96dp"
         android:gravity="center">
         <bitmap
             android:src="@drawable/redclip_splash_logo"

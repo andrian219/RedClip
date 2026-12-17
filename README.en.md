@@ -8,7 +8,7 @@ An Android video player application. A YouTube-style interface, videos from YouT
 
 [![GPL-3.0 License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Platform Android](https://img.shields.io/badge/Platform-Android-green.svg)](#requirements)
-[![Version](https://img.shields.io/github/v/release/andrian219/RedClip?include_prereleases&label=Version)](https://github.com/andrian219/RedClip/releases/latest)
+[![Version](https://img.shields.io/github/v/release/andrian219/RedClip?label=Version)](https://github.com/andrian219/RedClip/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Downloads)](https://github.com/andrian219/RedClip/releases)
 
 [![Download Latest APK](https://img.shields.io/badge/Download-Latest%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)
