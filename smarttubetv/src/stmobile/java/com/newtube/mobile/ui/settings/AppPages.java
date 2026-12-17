@@ -95,7 +95,7 @@ final class AppPages {
         // RedClip: manual cache clear (Glide images + app cache dir). Downloads, history,
         // subscriptions and sign-in are not cache and are untouched.
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_clear_cache),
-                context.getString(R.string.mobile_settings_clear_cache_summary), () -> {
+                context.getString(R.string.mobile_settings_clear_cache_summary), page -> {
                     new Thread(() -> {
                         com.bumptech.glide.Glide.get(context).clearDiskCache();
                         deleteRecursively(context.getCacheDir());
