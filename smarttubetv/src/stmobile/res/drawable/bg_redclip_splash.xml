@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- REDCLIP: splash window background - logo B centred on the page colour (dark/light
+<!-- REDCLIP: splash window background - logo B centred on the page colour at 72dp;
+     bitmap gravity=fill is required - gravity=center draws the 512px PNG at intrinsic
+     size and ignores the layer bounds (the 1.0.0 oversized-splash bug on Android 11) (dark/light
      follows the theme via mobile_color_background), no extra plate around the logo. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/mobile_color_background" />
     <item
-        android:width="96dp"
-        android:height="96dp"
+        android:width="72dp"
+        android:height="72dp"
         android:gravity="center">
         <bitmap
             android:src="@drawable/redclip_splash_logo"
-            android:gravity="center" />
+            android:gravity="fill" />
     </item>
 </layer-list>
