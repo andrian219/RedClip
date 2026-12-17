@@ -12,7 +12,6 @@ An Android video player application. A YouTube-style interface, videos from YouT
 [![Downloads](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Downloads)](https://github.com/andrian219/RedClip/releases)
 
 [![Download Latest APK](https://img.shields.io/badge/Download-Latest%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/andrian219/RedClip/releases/latest)
-[![Support on Trakteer](https://img.shields.io/badge/Support%20on-Trakteer-BF1E2E?style=for-the-badge)](https://trakteer.id/riel283)
 
 </div>
 
@@ -54,3 +53,7 @@ Thanks to the developers of [NewTube](https://github.com/aleixrodriala/newtube) 
 ## License
 
 RedClip is released under the [GPL-3.0 License](LICENSE). RedClip is not affiliated with YouTube, Google, or Spotify.
+
+## Support
+
+<p align="center"><a href="https://trakteer.id/riel283"><img src="https://img.shields.io/badge/Support_on-Trakteer-BF1E2E?style=for-the-badge" alt="Support on Trakteer" height="40"></a></p>
