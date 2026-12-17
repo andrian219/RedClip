@@ -102,3 +102,6 @@ jobs:
               --title "RedClip $display (prerelease)" \
               --notes "$notes" --prerelease
           fi
+          # A failed asset upload can leave the release as an unpublished draft; a beta
+          # must end up published as a prerelease, never as a draft.
+          gh release edit "$tag" --draft=false --prerelease

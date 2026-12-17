@@ -6,7 +6,7 @@
 
 An Android video player application. A YouTube-style interface, videos from YouTube, and an Indonesian-language interface by default.
 
-[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GPL-3.0 License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Platform Android](https://img.shields.io/badge/Platform-Android-green.svg)](#requirements)
 [![Version](https://img.shields.io/github/v/release/andrian219/RedClip?include_prereleases&label=Version)](https://github.com/andrian219/RedClip/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/andrian219/RedClip/total?label=Downloads)](https://github.com/andrian219/RedClip/releases)
@@ -53,4 +53,4 @@ Thanks to the developers of [NewTube](https://github.com/aleixrodriala/newtube) 
 
 ## License
 
-RedClip is released under the [MIT License](LICENSE). RedClip is not affiliated with YouTube, Google, or Spotify.
+RedClip is released under the [GPL-3.0 License](LICENSE). Its foundation, NewTube and SmartTube, is MIT-licensed; the original copyright notice and MIT license text are preserved in [LICENSE-MIT](LICENSE-MIT). RedClip is not affiliated with YouTube, Google, or Spotify.
