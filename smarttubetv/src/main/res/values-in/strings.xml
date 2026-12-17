@@ -57,8 +57,8 @@
     <string name="buy_1">Beli dan Miliki</string>
     <string name="buy_2">SEHARGA $9.99</string>
     <string name="queue_name">Antrian Putar</string>
-    <string name="search_results">Hasil pencarian untuk \\'%1$s\\'</string>
-    <string name="no_search_results">Tidak ada hasil pencarian yang ditemukan untuk \\'%1$s\\'</string>
+    <string name="search_results">Hasil pencarian untuk \'%1$s\'</string>
+    <string name="no_search_results">Tidak ada hasil pencarian yang ditemukan untuk \'%1$s\'</string>
     <string name="catalog_url">https://storage.googleapis.com/android-tv/android_tv_videos_new.json</string>
     <string name="videos_loading_error">Gagal memuat video. Silakan periksa koneksi jaringan kamu.</string>
     <string name="error_fragment_message">Terjadi kesalahan</string>
