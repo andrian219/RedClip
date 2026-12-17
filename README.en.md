@@ -53,4 +53,4 @@ Thanks to the developers of [NewTube](https://github.com/aleixrodriala/newtube) 
 
 ## License
 
-RedClip is released under the [GPL-3.0 License](LICENSE). Its foundation, NewTube and SmartTube, is MIT-licensed; the original copyright notice and MIT license text are preserved in [LICENSE-MIT](LICENSE-MIT). RedClip is not affiliated with YouTube, Google, or Spotify.
+RedClip is released under the [GPL-3.0 License](LICENSE). RedClip is not affiliated with YouTube, Google, or Spotify.
