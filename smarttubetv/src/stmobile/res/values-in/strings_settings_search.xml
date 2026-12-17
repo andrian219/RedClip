@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+
+    <string name="mobile_settings_search_hint">Cari pengaturan</string>
+    <string name="mobile_settings_search_none">Tidak ada pengaturan yang cocok dengan “%1$s”</string>
+    <string name="mobile_settings_search_kw_account">masuk log masuk log keluar profil google ganti</string>
+    <string name="mobile_settings_search_kw_theme">mode gelap mode terang mode malam tampilan warna</string>
+    <string name="mobile_settings_search_kw_pure_black">amoled oled hitam mode gelap malam baterai</string>
+    <string name="mobile_settings_search_kw_country">negara wilayah</string>
+    <string name="mobile_settings_search_kw_start_screen">mulai buka tab default halaman utama</string>
+    <string name="mobile_settings_search_kw_interface_size">skala UI zoom ukuran font teks kepadatan lebih besar lebih kecil</string>
+    <string name="mobile_settings_search_kw_tabs">bilah bawah bagian navigasi eksplorasi</string>
+    <string name="mobile_settings_search_kw_hidden">sembunyikan yang sudah ditonton filter tayang perdana mendatang langsung</string>
+    <string name="mobile_settings_search_kw_video_menu">menu konteks tiga titik opsi tekan lama</string>
+    <string name="mobile_settings_search_kw_channels_order">urutkan langganan saluran</string>
+    <string name="mobile_settings_search_kw_watch_history">jeda riwayat mode penyamaran</string>
+    <string name="mobile_settings_search_kw_video_ends">putaran otomatis ulangi loop acak video berikutnya</string>
+    <string name="mobile_settings_search_kw_background">putaran latar belakang picture in picture pip audio saja minimalkan</string>
+    <string name="mobile_settings_search_kw_natural_voice">pitch peregangan waktu chipmunk</string>
+    <string name="mobile_settings_search_kw_audio_focus">panggilan notifikasi aplikasi lain gangguan</string>
+    <string name="mobile_settings_search_kw_hide_related">saran rekomendasi terkait</string>
+    <string name="mobile_settings_search_kw_dislikes">kembalikan tidak suka YouTube ryd</string>
+    <string name="mobile_settings_search_kw_quality">resolusi 4k 1080p 720p hd penghemat data data seluler</string>
+    <string name="mobile_settings_search_kw_loudness">normalisasi volume volume otomatis sunyi keras</string>
+    <string name="mobile_settings_search_kw_player_volume">sunyi keras suara</string>
+    <string name="mobile_settings_search_kw_captions">subtitel cc teks tertutup</string>
+    <string name="mobile_settings_search_kw_sponsorblock">lewati sponsor iklan segmen intro</string>
+    <string name="mobile_settings_search_kw_dearrow">judul clickbait thumbnail</string>
+    <string name="mobile_settings_search_kw_backup">ekspor impor simpan pengaturan</string>
+    <string name="mobile_settings_search_kw_video_format">codec vp9 av1 h264 avc hdr 60fps</string>
+    <string name="mobile_settings_search_kw_buffer">buffering cache memori</string>
+    <string name="mobile_settings_search_kw_dns">dns ipv4 ipv6 server</string>
+    <string name="mobile_settings_search_kw_conscrypt">ssl tls sertifikat keamanan sensor oleh byebyedpi diblokir</string>
+    <string name="mobile_settings_search_kw_multi_profiles">profil per akun sendiri berbeda</string>
+    <string name="mobile_settings_search_kw_updates">perbarui versi rilis baru</string>
+    <string name="mobile_settings_search_kw_diagnostic_log">laporan bug log debug</string>
+    <string name="mobile_settings_search_kw_gesture_levels">gestur kecerahan volume</string>
+    <string name="mobile_settings_search_kw_gesture_seek">gestur geser lewati maju mundurkan</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+
+    <string name="action_close">Tutup</string>
+    <string name="empty_directory_hint">Direktori kosong</string>
+    <string name="type_archive">Arsip</string>
+    <string name="type_certificate">Sertifikat</string>
+    <string name="type_directory">Direktori</string>
+    <string name="type_document">Berkas</string>
+    <string name="type_drawing">Gambar</string>
+    <string name="type_excel">Spreadsheet</string>
+    <string name="type_image">Gambar</string>
+    <string name="type_music">Musik</string>
+    <string name="type_video">Video</string>
+    <string name="type_pdf">Dokumen PDF</string>
+    <string name="type_power_point">Presentasi</string>
+    <string name="type_word">Dokumen</string>
+</resources>
