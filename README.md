@@ -53,4 +53,4 @@ Terima kasih kepada pengembang [NewTube](https://github.com/aleixrodriala/newtub
 
 ## Lisensi
 
-RedClip dirilis di bawah [Lisensi GPL-3.0](LICENSE). RedClip tidak berafiliasi dengan YouTube, Google, atau Spotify.
+RedClip dirilis di bawah [Lisensi GPL-3.0](LICENSE). RedClip tidak berafiliasi dengan YouTube.
