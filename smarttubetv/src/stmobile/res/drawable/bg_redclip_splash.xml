@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- REDCLIP: splash window background - logo B centred on the page colour (dark/light
+     follows the theme via mobile_color_background), no extra plate around the logo. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/mobile_color_background" />
+    <item
+        android:width="160dp"
+        android:height="160dp"
+        android:gravity="center">
+        <bitmap
+            android:src="@drawable/redclip_splash_logo"
+            android:gravity="center" />
+    </item>
+</layer-list>

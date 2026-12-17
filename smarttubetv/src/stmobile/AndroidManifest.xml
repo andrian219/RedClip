@@ -99,8 +99,8 @@
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.NewTube"
-            tools:replace="android:launchMode,android:configChanges" />
+            android:theme="@style/Theme.NewTube.Splash"
+            tools:replace="android:launchMode,android:configChanges,android:theme" />
 
         <activity
             android:name="com.newtube.mobile.ui.browse.MobileBrowseActivity"

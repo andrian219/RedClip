@@ -230,6 +230,12 @@
       This is window translucency, not a translucent status bar. Runtime system-bar handling still
       chooses normal fitted bars in portrait and immersive video in landscape.
     -->
+    <!-- REDCLIP: splash screen (logo B on the page colour) for the routing SplashActivity.
+         No artificial delay: it shows only while the app starts, like Echo's short splash. -->
+    <style name="Theme.NewTube.Splash" parent="Theme.NewTube">
+        <item name="android:windowBackground">@drawable/bg_redclip_splash</item>
+    </style>
+
     <style name="Theme.NewTube.Player" parent="Theme.NewTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>

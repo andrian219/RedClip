@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- REDCLIP: Android 12+ system splash - same logo and page colour as bg_redclip_splash. -->
+    <style name="Theme.NewTube.Splash" parent="Theme.NewTube">
+        <item name="android:windowBackground">@drawable/bg_redclip_splash</item>
+        <item name="android:windowSplashScreenBackground">@color/mobile_color_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/redclip_splash_logo</item>
+    </style>
+</resources>
