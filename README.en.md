@@ -19,6 +19,16 @@ An Android video player application. A YouTube-style interface, videos from YouT
 
 RedClip is a video player application for Android phones. Users can sign in with their own Google account through a device code, so subscriptions, watch history, and recommendations follow that account. Videos play without ads, sponsor segments are skipped automatically, and there is no short-video feed.
 
+## App Screenshots
+
+<p align="center">
+  <img src="docs/tampilan-beranda-pemutar.jpg" alt="RedClip home and player" width="720">
+</p>
+
+<p align="center">
+  <em>Home and player.</em>
+</p>
+
 ## Features
 
 - Google account sign-in through a device code, without microG

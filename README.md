@@ -19,6 +19,16 @@ Aplikasi pemutar video Android. Tampilan bergaya YouTube, video dari YouTube, da
 
 RedClip adalah aplikasi pemutar video untuk telepon Android. Pengguna dapat masuk dengan akun Google sendiri melalui kode perangkat, sehingga langganan, riwayat tontonan, dan rekomendasi mengikuti akun tersebut. Video diputar tanpa iklan, segmen sponsor dilewati secara otomatis, dan tidak ada umpan video pendek.
 
+## Tampilan Aplikasi
+
+<p align="center">
+  <img src="docs/tampilan-beranda-pemutar.jpg" alt="Beranda dan pemutar RedClip" width="720">
+</p>
+
+<p align="center">
+  <em>Beranda dan pemutar.</em>
+</p>
+
 ## Fitur
 
 - Masuk akun Google melalui kode perangkat, tanpa microG
